@@ -1,0 +1,35 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer or Players:GetPlayers()[1]
+
+local CLICK_DELAY = 0.2
+
+local function clickDetector(cd)
+	if cd and cd:IsA("ClickDetector") then
+		pcall(function()
+			fireclickdetector(cd)
+		end)
+	end
+end
+
+for _, obj in ipairs(workspace:GetDescendants()) do
+	if obj:IsA("ClickDetector") then
+		clickDetector(obj)
+	end
+end
+
+workspace.DescendantAdded:Connect(function(obj)
+	if obj:IsA("ClickDetector") then
+		clickDetector(obj)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		for _, obj in ipairs(workspace:GetDescendants()) do
+			if obj:IsA("ClickDetector") then
+				clickDetector(obj)
+			end
+		end
+		task.wait(CLICK_DELAY)
+	end
+end)
